@@ -1,0 +1,317 @@
+/* Transport, mixer, and pattern controls */
+
+/* Transport bar — extends .section */
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+}
+
+.transport-play {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-round);
+  background: var(--accent-primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.transport-play--playing {
+  background: var(--accent-danger);
+}
+
+.transport-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.transport-group .label {
+  margin-bottom: 0;
+}
+
+.transport-group input[type="range"] {
+  width: 120px;
+}
+
+.transport-bpm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.transport-bpm button {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-round);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mixer */
+.mixer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gap);
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+
+.mixer-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--step-size);
+  padding-right: 8px;
+}
+
+.mixer-label {
+  width: 60px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+
+.mixer-volume {
+  width: 60px;
+  height: 6px;
+}
+
+.mixer-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.6rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+}
+
+.mixer-btn--mute.mixer-btn--active {
+  background: var(--accent-danger);
+  color: white;
+}
+
+.mixer-btn--solo.mixer-btn--active {
+  background: var(--accent-warm);
+  color: var(--bg-primary);
+}
+
+.mixer-btn--bass-mode {
+  font-size: 0.45rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  background: var(--accent-success);
+  color: var(--bg-primary);
+  width: 32px;
+  letter-spacing: 0.03em;
+}
+
+.mixer-btn--pad-mode {
+  font-size: 0.45rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  background: var(--accent-warm);
+  color: var(--bg-primary);
+  width: 32px;
+  letter-spacing: 0.03em;
+}
+
+.mixer-sound-set {
+  width: 64px;
+  height: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  padding: 0 2px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--bg-surface);
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.mixer-sound-set:focus {
+  border-color: var(--accent-primary);
+}
+
+.mixer-sound-set:hover {
+  color: var(--text-primary);
+}
+
+.mixer-sample-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.6rem;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mixer-sample-btn:hover {
+  color: var(--accent-primary);
+}
+
+/* Master controls in transport bar */
+.transport-master {
+  margin-left: auto; /* push to the right side of transport */
+}
+
+.transport-master .label {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.transport-master-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.transport-master-volume {
+  width: 80px;
+  height: 6px;
+}
+
+.transport-master-fx {
+  flex-shrink: 0;
+}
+
+/* Pattern bank — extends .section */
+.patterns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  flex-wrap: wrap;
+}
+
+.patterns-bank {
+  display: flex;
+  gap: 4px;
+}
+
+.pattern-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--border-radius);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pattern-btn--active {
+  background: var(--accent-primary);
+  color: white;
+}
+
+.patterns-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.patterns-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--bg-elevated);
+}
+
+/* Chain editor */
+.chain-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chain-toggle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--border-radius);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+}
+
+.chain-toggle--active {
+  background: var(--accent-primary);
+  color: white;
+}
+
+.chain-slots {
+  display: flex;
+  gap: 3px;
+}
+
+.chain-slot {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--bg-elevated);
+}
+
+.chain-slot--playing {
+  border-color: var(--accent-warm);
+  color: var(--accent-warm);
+}
+
+.chain-add, .chain-remove {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Keyboard grid ── */
+
+.mixer-row--keyboard-active {
+  background: var(--accent-primary-dim);
+  border-radius: var(--radius-sm);
+}
+
+.kbd-toggle-btn {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 4px 8px;
+}

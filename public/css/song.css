@@ -1,0 +1,154 @@
+/* Song / Arrangement mode */
+
+.song-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  flex-wrap: wrap;
+}
+
+.song-toggle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--border-radius);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+}
+
+.song-toggle--active {
+  background: var(--accent-warm);
+  color: var(--bg-primary);
+}
+
+.song-loop-toggle {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--border-radius);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.song-loop-toggle--active {
+  background: var(--accent-primary);
+  color: white;
+}
+
+/* Timeline */
+.song-timeline {
+  display: flex;
+  gap: 4px;
+  align-items: stretch;
+  overflow-x: auto;
+  max-width: 600px;
+  padding: 2px 0;
+  scrollbar-width: thin;
+}
+
+.song-empty {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+/* Arrangement block */
+.song-block {
+  min-width: 48px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: hsl(var(--block-hue, 200) 40% 25%);
+  border: 2px solid hsl(var(--block-hue, 200) 40% 35%);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  position: relative;
+  user-select: none;
+  transition: border-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.song-block:hover {
+  border-color: hsl(var(--block-hue, 200) 50% 50%);
+}
+
+.song-block--playing {
+  border-color: var(--accent-warm);
+  box-shadow: 0 0 8px var(--accent-warm);
+}
+
+.song-block--selected {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 6px var(--accent-primary-dim);
+}
+
+.song-block-pat {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+}
+
+.song-block-pat:hover {
+  color: var(--accent-primary);
+}
+
+.song-block-bars {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+}
+
+/* Bar count controls (visible when block is selected) */
+.song-block-bar-controls {
+  display: flex;
+  gap: 3px;
+  margin-top: 3px;
+}
+
+.song-bar-btn {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.song-bar-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.song-bar-btn--delete {
+  background: rgba(255, 80, 80, 0.3);
+}
+
+.song-bar-btn--delete:hover {
+  background: rgba(255, 80, 80, 0.6);
+}
+
+/* Add / Remove buttons */
+.song-add,
+.song-remove {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,124 @@
+/* LLM generation panel */
+
+.llm-panel {
+  background: var(--bg-secondary);
+  border-radius: 10px;
+  border: 1px solid var(--bg-elevated);
+  padding: 16px;
+}
+
+.llm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.llm-header h2 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.llm-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.llm-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.llm-control .label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.llm-control .label span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-primary);
+}
+
+.llm-control input[type="range"] {
+  width: 100%;
+}
+
+.llm-control select {
+  width: 100%;
+}
+
+.llm-control textarea {
+  width: 100%;
+  min-height: 60px;
+  font-size: 0.8rem;
+}
+
+.llm-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.llm-generate-btn {
+  padding: 10px 24px;
+  border-radius: var(--border-radius);
+  background: var(--accent-primary);
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.llm-generate-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.llm-undo-btn {
+  padding: 10px 16px;
+  border-radius: var(--border-radius);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.llm-undo-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Loading shimmer overlay */
+.llm-loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  pointer-events: all;
+}
+
+.llm-loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--bg-elevated);
+  border-top-color: var(--accent-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.llm-error {
+  color: var(--accent-danger);
+  font-size: 0.8rem;
+  margin-top: 8px;
+}

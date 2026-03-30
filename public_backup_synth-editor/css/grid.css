@@ -1,0 +1,235 @@
+/* Step sequencer grid */
+
+.grid-wrapper {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gap);
+  flex-shrink: 0;
+}
+
+.grid-row {
+  display: flex;
+  align-items: center;
+  gap: var(--grid-gap);
+  height: var(--step-size);
+}
+
+.grid-steps {
+  display: flex;
+  gap: var(--grid-gap);
+}
+
+/* Visual grouping: extra gap every 4 steps */
+.grid-steps .step:nth-child(4n+1):not(:first-child) {
+  margin-left: 6px;
+}
+
+.step {
+  width: var(--step-size);
+  height: var(--step-size);
+  border-radius: var(--border-radius);
+  background: var(--step-off);
+  border: 1px solid transparent;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.step:hover {
+  border-color: var(--accent-primary);
+}
+
+/* Velocity states */
+.step--active.step--vel-0 {
+  background: var(--step-on-soft);
+}
+
+.step--active.step--vel-1 {
+  background: var(--step-on-medium);
+}
+
+.step--active.step--vel-2 {
+  background: var(--step-on-hard);
+}
+
+/* Velocity dots indicator */
+.step--active::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.step--active.step--vel-1::after {
+  width: 8px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.step--active.step--vel-2::after {
+  width: 12px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+/* Playing column highlight */
+.step--playing {
+  border-color: var(--accent-warm);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+}
+
+.step--playing.step--active {
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.6);
+}
+
+/* Beat markers (steps 0, 4, 8, 12) */
+.step[data-step="0"],
+.step[data-step="4"],
+.step[data-step="8"],
+.step[data-step="12"] {
+  border-bottom: 2px solid var(--bg-elevated);
+}
+
+/* ── Bass row ── */
+
+.grid-row--bass {
+  margin-top: 4px;
+  border-top: 1px solid var(--bg-elevated);
+  padding-top: 4px;
+}
+
+.step--bass {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: -0.02em;
+}
+
+/* Bass steps use green tint instead of indigo */
+.step--bass.step--active.step--vel-0 {
+  background: rgba(34, 197, 94, 0.3);
+}
+
+.step--bass.step--active.step--vel-1 {
+  background: rgba(34, 197, 94, 0.5);
+}
+
+.step--bass.step--active.step--vel-2 {
+  background: rgba(34, 197, 94, 0.75);
+}
+
+/* Bass steps don't need velocity dots (note text is shown instead) */
+.step--bass.step--active::after {
+  display: none;
+}
+
+/* ── Note selector — piano keyboard ── */
+
+.note-selector {
+  position: absolute;
+  z-index: 50;
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-elevated);
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.piano-octave {
+  position: relative;
+  display: flex;
+  height: 80px;
+}
+
+/* ── Shared key base ── */
+.piano-key {
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+  box-sizing: border-box;
+}
+
+/* ── White keys ── */
+.piano-key--white {
+  width: 28px;
+  height: 80px;
+  background: #e8e8ee;
+  color: #555;
+  font-size: 0.5rem;
+  border-radius: 0 0 4px 4px;
+  border-right: 1px solid var(--bg-surface);
+}
+
+.piano-key--white:hover {
+  background: #c7c7f0;
+  color: #333;
+}
+
+.piano-key--white.piano-key--active {
+  background: var(--accent-success);
+  color: white;
+}
+
+/* ── Black keys ── */
+.piano-key--black {
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 50px;
+  background: #222236;
+  color: #aaa;
+  font-size: 0.4rem;
+  border-radius: 0 0 3px 3px;
+  z-index: 1;
+}
+
+.piano-key--black:hover {
+  background: #444466;
+  color: white;
+}
+
+.piano-key--black.piano-key--active {
+  background: var(--accent-success);
+  color: white;
+}
+
+/* ── Delete button ── */
+.note-selector-delete {
+  width: 100%;
+  height: 26px;
+  border-radius: 4px;
+  background: var(--accent-danger);
+  color: white;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+}
+
+.note-selector-delete:hover {
+  background: #dc2626;
+}

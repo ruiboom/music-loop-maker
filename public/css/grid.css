@@ -1,0 +1,457 @@
+/* Step sequencer grid */
+
+.grid-wrapper {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gap);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.grid-row {
+  display: flex;
+  align-items: center;
+  gap: var(--grid-gap);
+  height: var(--step-size);
+}
+
+.grid-steps {
+  display: flex;
+  gap: var(--grid-gap);
+}
+
+/* Visual grouping: extra gap every 4 steps */
+.grid-steps .step:nth-child(4n+1):not(:first-child) {
+  margin-left: 6px;
+}
+
+.step {
+  width: var(--step-size);
+  height: var(--step-size);
+  border-radius: var(--border-radius);
+  background: var(--step-off);
+  border: 1px solid transparent;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.step:hover {
+  border-color: var(--accent-primary);
+}
+
+/* Velocity states */
+.step--active.step--vel-0 {
+  background: var(--step-on-soft);
+}
+
+.step--active.step--vel-1 {
+  background: var(--step-on-medium);
+}
+
+.step--active.step--vel-2 {
+  background: var(--step-on-hard);
+}
+
+/* Velocity dots indicator */
+.step--active::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.step--active.step--vel-1::after {
+  width: 6px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.step--active.step--vel-2::after {
+  width: 9px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* Playing column highlight */
+.step--playing {
+  border-color: var(--accent-warm);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+}
+
+.step--playing.step--active {
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.6);
+}
+
+/* Beat markers (steps 0, 4, 8, 12) */
+.step[data-step="0"],
+.step[data-step="4"],
+.step[data-step="8"],
+.step[data-step="12"] {
+  border-bottom: 2px solid var(--bg-elevated);
+}
+
+/* ── Bass row ── */
+
+.grid-row--bass {
+  margin-top: 4px;
+  border-top: 1px solid var(--bg-elevated);
+  padding-top: 4px;
+}
+
+.step--bass {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: -0.02em;
+}
+
+/* Bass steps use green tint instead of indigo */
+.step--bass.step--active.step--vel-0 {
+  background: color-mix(in srgb, var(--accent-success) 30%, transparent);
+}
+
+.step--bass.step--active.step--vel-1 {
+  background: color-mix(in srgb, var(--accent-success) 50%, transparent);
+}
+
+.step--bass.step--active.step--vel-2 {
+  background: color-mix(in srgb, var(--accent-success) 75%, transparent);
+}
+
+/* Bass steps don't need velocity dots (note text is shown instead) */
+.step--bass.step--active::after {
+  display: none;
+}
+
+/* ── Pad row ── */
+
+.grid-row--pad {
+  margin-top: 4px;
+  border-top: 1px solid var(--bg-elevated);
+  padding-top: 4px;
+}
+
+.step--pad {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: -0.02em;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.step--pad .step-note {
+  font-size: 0.5rem;
+  font-weight: 700;
+}
+
+.step--pad .step-chord {
+  font-size: 0.38rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 600;
+}
+
+/* Pad steps use amber/warm tint */
+.step--pad.step--active.step--vel-0 {
+  background: color-mix(in srgb, var(--accent-warm) 30%, transparent);
+}
+
+.step--pad.step--active.step--vel-1 {
+  background: color-mix(in srgb, var(--accent-warm) 50%, transparent);
+}
+
+.step--pad.step--active.step--vel-2 {
+  background: color-mix(in srgb, var(--accent-warm) 75%, transparent);
+}
+
+/* Pad steps don't need velocity dots (text is shown instead) */
+.step--pad.step--active::after {
+  display: none;
+}
+
+/* ── Chord type selector ── */
+
+.chord-type-row {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  padding: 4px 0;
+  border-top: 1px solid var(--bg-elevated);
+}
+
+.chord-type-btn {
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 700;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  border: none;
+  cursor: pointer;
+}
+
+.chord-type-btn:hover {
+  background: var(--accent-warm);
+  color: var(--bg-primary);
+}
+
+.chord-type-btn--active {
+  background: var(--accent-warm);
+  color: var(--bg-primary);
+}
+
+/* Pad note selector uses warm/amber active keys */
+.note-selector--pad .piano-key--white.piano-key--active {
+  background: var(--accent-warm);
+  color: var(--bg-primary);
+}
+
+.note-selector--pad .piano-key--black.piano-key--active {
+  background: var(--accent-warm);
+  color: var(--bg-primary);
+}
+
+/* ── Note selector — piano keyboard ── */
+
+.note-selector {
+  position: absolute;
+  z-index: 50;
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-elevated);
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.piano-octave {
+  position: relative;
+  display: flex;
+  height: 80px;
+}
+
+/* ── Shared key base ── */
+.piano-key {
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+  box-sizing: border-box;
+}
+
+/* ── White keys ── */
+.piano-key--white {
+  width: 28px;
+  height: 80px;
+  background: var(--piano-white);
+  color: var(--piano-white-text);
+  font-size: 0.5rem;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  border-right: 1px solid var(--bg-surface);
+}
+
+.piano-key--white:hover {
+  background: var(--piano-white-hover);
+  color: var(--piano-white-text-hover);
+}
+
+.piano-key--white.piano-key--active {
+  background: var(--accent-success);
+  color: white;
+}
+
+/* ── Black keys ── */
+.piano-key--black {
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 50px;
+  background: var(--piano-black);
+  color: var(--piano-black-text);
+  font-size: 0.4rem;
+  border-radius: 0 0 3px 3px;
+  z-index: 1;
+}
+
+.piano-key--black:hover {
+  background: var(--piano-black-hover);
+  color: white;
+}
+
+.piano-key--black.piano-key--active {
+  background: var(--accent-success);
+  color: white;
+}
+
+/* ── Delete button ── */
+.note-selector-delete {
+  width: 100%;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-danger);
+  color: white;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+}
+
+.note-selector-delete:hover {
+  filter: brightness(0.85);
+}
+
+/* ── Keyboard overlay ── */
+
+.key-overlay-label {
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.4rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  pointer-events: none;
+  opacity: 0.8;
+  z-index: 5;
+}
+
+.grid-row--keyboard-active {
+  outline: 1px solid var(--accent-primary);
+  outline-offset: -1px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Probability indicator ── */
+
+.step--prob {
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* ── Ratchet badges ── */
+
+.step--ratchet-2::before,
+.step--ratchet-3::before,
+.step--ratchet-4::before {
+  position: absolute;
+  top: 1px;
+  left: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.4rem;
+  font-weight: 800;
+  color: var(--accent-warm);
+  pointer-events: none;
+  z-index: 5;
+  line-height: 1;
+}
+
+.step--ratchet-2::before { content: '2×'; }
+.step--ratchet-3::before { content: '3×'; }
+.step--ratchet-4::before { content: '4×'; }
+
+/* ── Step editor popup ── */
+
+.step-editor {
+  position: absolute;
+  z-index: 50;
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-elevated);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  min-width: 180px;
+}
+
+.step-editor-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-editor-label {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  width: 32px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.step-editor-buttons {
+  display: flex;
+  gap: 3px;
+}
+
+.step-editor-btn {
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 700;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  border: none;
+  cursor: pointer;
+}
+
+.step-editor-btn:hover {
+  background: var(--accent-primary);
+  color: white;
+}
+
+.step-editor-btn--active {
+  background: var(--accent-primary);
+  color: white;
+}
+
+.step-editor-slider-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.step-editor-slider {
+  flex: 1;
+  height: 4px;
+  cursor: pointer;
+  accent-color: var(--accent-primary);
+}
+
+.step-editor-value {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  width: 28px;
+  text-align: right;
+}

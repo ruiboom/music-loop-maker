@@ -1,0 +1,73 @@
+/* Animations and transitions */
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(245, 158, 11, 0.3); }
+  50% { box-shadow: 0 0 16px rgba(245, 158, 11, 0.6); }
+}
+
+@keyframes step-activate {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Step toggle animation */
+.step--just-toggled {
+  animation: step-activate 0.15s ease-out;
+}
+
+/* Playing step pulse */
+.step--playing {
+  animation: pulse-glow 0.4s ease-in-out;
+}
+
+/* Smooth transitions for interactive elements */
+.step {
+  transition: background 0.08s ease, border-color 0.1s ease, box-shadow 0.15s ease;
+}
+
+.mixer-btn {
+  transition: background 0.1s ease, color 0.1s ease;
+}
+
+.pattern-btn {
+  transition: background 0.1s ease, color 0.1s ease;
+}
+
+.chain-toggle {
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.chain-slot {
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+/* LLM loading shimmer on grid */
+.grid--loading {
+  position: relative;
+}
+
+.grid--loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--border-radius);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(99, 102, 241, 0.08) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  pointer-events: none;
+}

@@ -1,0 +1,222 @@
+/* Synth editor modal */
+
+.synth-editor-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  backdrop-filter: blur(4px);
+}
+
+.synth-editor-overlay--open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.synth-editor-modal {
+  background: var(--bg-secondary);
+  border: 1px solid var(--bg-elevated);
+  border-radius: 12px;
+  width: 660px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 20px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+  transform: translateY(8px);
+  transition: transform 0.15s ease;
+}
+
+.synth-editor-overlay--open .synth-editor-modal {
+  transform: translateY(0);
+}
+
+/* Header */
+.synth-editor-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--bg-elevated);
+}
+
+.synth-editor-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-success);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.synth-preset-select {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--bg-elevated);
+  border-radius: var(--border-radius);
+  padding: 5px 10px;
+  margin-left: auto;
+}
+
+.synth-editor-close {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-round);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.synth-editor-close:hover {
+  background: var(--accent-danger);
+  color: white;
+}
+
+/* Body grid */
+.synth-editor-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Sections */
+.synth-section {
+  background: var(--bg-surface);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.synth-section--full {
+  grid-column: 1 / -1;
+}
+
+.synth-section-title {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+  margin-bottom: 10px;
+}
+
+/* Toggle button groups (waveform, filter type, LFO target) */
+.synth-toggle-group {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+
+.synth-toggle-btn {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.synth-toggle-btn--active {
+  background: var(--accent-success);
+  color: var(--bg-primary);
+}
+
+/* Parameter rows */
+.synth-param-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.synth-param-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  width: 48px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.synth-param-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-elevated);
+  outline: none;
+}
+
+.synth-param-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-round);
+  background: var(--accent-primary);
+  cursor: pointer;
+  border: 2px solid var(--bg-primary);
+}
+
+.synth-param-value {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--text-muted);
+  width: 52px;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+/* ADSR visual */
+.synth-adsr-visual {
+  width: 100%;
+  height: 40px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+}
+
+.synth-adsr-visual path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.synth-adsr-visual .adsr-fill {
+  stroke: none;
+  opacity: 0.15;
+}
+
+.synth-adsr-visual--amp path:not(.adsr-fill) {
+  stroke: var(--accent-primary);
+}
+
+.synth-adsr-visual--amp .adsr-fill {
+  fill: var(--accent-primary);
+}
+
+.synth-adsr-visual--filter path:not(.adsr-fill) {
+  stroke: var(--accent-warm);
+}
+
+.synth-adsr-visual--filter .adsr-fill {
+  fill: var(--accent-warm);
+}

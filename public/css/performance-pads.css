@@ -1,0 +1,158 @@
+/* Performance pads */
+
+.pads-section {
+  padding: 8px 12px;
+}
+
+.pads-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.pads-title {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.pads-rec-btn {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.pads-rec-btn--active {
+  background: var(--accent-danger);
+  color: white;
+  animation: rec-pulse 1s ease-in-out infinite;
+}
+
+@keyframes rec-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Pad grid */
+.pads-grid {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pad {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 2px solid var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  transition: border-color 0.15s ease;
+}
+
+.pad:hover {
+  border-color: var(--accent-primary);
+}
+
+.pad:active {
+  transform: scale(0.95);
+}
+
+/* Selected pad */
+.pad--selected {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 8px var(--accent-primary-dim);
+}
+
+.pad-name {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.pad-key {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  padding: 1px 4px;
+  border-radius: 2px;
+  line-height: 1;
+}
+
+/* Flash animations on trigger */
+.pad--flash-soft {
+  background: color-mix(in srgb, var(--accent-primary) 25%, var(--bg-surface));
+  border-color: var(--accent-primary);
+}
+
+.pad--flash-medium {
+  background: color-mix(in srgb, var(--accent-primary) 50%, var(--bg-surface));
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 12px var(--accent-primary-dim);
+}
+
+.pad--flash-hard {
+  background: color-mix(in srgb, var(--accent-primary) 75%, var(--bg-surface));
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 20px var(--accent-primary-dim);
+}
+
+/* Bass pad uses green accent */
+.pad[data-instrument="bass-synth"] .pad-name {
+  color: var(--accent-success);
+}
+
+.pad[data-instrument="bass-synth"].pad--flash-soft {
+  background: color-mix(in srgb, var(--accent-success) 25%, var(--bg-surface));
+  border-color: var(--accent-success);
+}
+
+.pad[data-instrument="bass-synth"].pad--flash-medium {
+  background: color-mix(in srgb, var(--accent-success) 50%, var(--bg-surface));
+  border-color: var(--accent-success);
+}
+
+.pad[data-instrument="bass-synth"].pad--flash-hard {
+  background: color-mix(in srgb, var(--accent-success) 75%, var(--bg-surface));
+  border-color: var(--accent-success);
+}
+
+/* Pad synth uses warm/amber accent */
+.pad[data-instrument="pad-synth"] .pad-name {
+  color: var(--accent-warm);
+}
+
+.pad[data-instrument="pad-synth"].pad--flash-soft {
+  background: color-mix(in srgb, var(--accent-warm) 25%, var(--bg-surface));
+  border-color: var(--accent-warm);
+}
+
+.pad[data-instrument="pad-synth"].pad--flash-medium {
+  background: color-mix(in srgb, var(--accent-warm) 50%, var(--bg-surface));
+  border-color: var(--accent-warm);
+}
+
+.pad[data-instrument="pad-synth"].pad--flash-hard {
+  background: color-mix(in srgb, var(--accent-warm) 75%, var(--bg-surface));
+  border-color: var(--accent-warm);
+}

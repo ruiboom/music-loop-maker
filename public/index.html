@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drum Machine</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/grid.css">
+  <link rel="stylesheet" href="css/controls.css">
+  <link rel="stylesheet" href="css/effects-rack.css">
+  <link rel="stylesheet" href="css/synth-editor.css">
+  <link rel="stylesheet" href="css/pad-editor.css">
+  <link rel="stylesheet" href="css/performance-pads.css">
+  <link rel="stylesheet" href="css/track-surface.css">
+  <link rel="stylesheet" href="css/song.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1><span>DRUM</span>MACHINE</h1>
+      <div id="file-io-container" class="file-io-container"></div>
+    </header>
+
+    <div id="transport-container"></div>
+
+    <div id="patterns-container"></div>
+
+    <div id="song-container"></div>
+
+    <div class="grid-section section">
+      <div class="grid-wrapper">
+        <div id="mixer-container"></div>
+        <div id="grid-container"></div>
+      </div>
+    </div>
+
+    <div id="pads-container"></div>
+
+    <div id="track-surface-container"></div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
